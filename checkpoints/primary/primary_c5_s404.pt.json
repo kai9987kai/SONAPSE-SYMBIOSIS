@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "primary_c5_lasting_transfer_s404",
+  "module_id": "host_connectome_s404",
+  "seed": 404,
+  "weights_sha256": "0d1d27ebafe8058e801dd1dfb84cc4c130ff47f8abcf6851b84f9d040d69ba72",
+  "file_sha256": "fd13d48de2a60170183a786e4ba8d47d774c50d0513d2e717c2e06a7ae6483d7",
+  "size_bytes": 108328,
+  "parent_checkpoint_id": "primary_host_base_s404",
+  "metadata": {
+    "condition": "C5_TEMP_TEACHER_TRANSFER",
+    "disconnected_synergy_acc": 0.625
+  }
+}

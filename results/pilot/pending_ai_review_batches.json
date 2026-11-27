@@ -1,0 +1,428 @@
+[
+  {
+    "seed": 11,
+    "events": [
+      {
+        "event_id": "pilot_s11_ev46",
+        "batch_id": "pilot_s11",
+        "checkpoint_id": "pilot_society_s11",
+        "domain": "synergy_composite_val",
+        "priority_score": 2.3288,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.9203,
+          "spatial_slot_rms": 0.5315,
+          "protein_slot_rms": 0.5026
+        },
+        "predicted_class": 3,
+        "peer_predictions": {
+          "spatial_planner": 0,
+          "episodic_memory": 4,
+          "predictive_world": 0,
+          "sensory_integrator": 5,
+          "code_math_reasoner": 3,
+          "resource_regulator": 0
+        },
+        "uncertainty": 0.6325,
+        "disagreement_js": 0.7309,
+        "automatic_verifier_target": 2,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s11_ev23",
+        "batch_id": "pilot_s11",
+        "checkpoint_id": "pilot_society_s11",
+        "domain": "synergy_composite_val",
+        "priority_score": 2.2954,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.7885,
+          "spatial_slot_rms": 0.5667,
+          "protein_slot_rms": 0.5649
+        },
+        "predicted_class": 4,
+        "peer_predictions": {
+          "spatial_planner": 1,
+          "episodic_memory": 3,
+          "predictive_world": 7,
+          "sensory_integrator": 4,
+          "code_math_reasoner": 2,
+          "resource_regulator": 5
+        },
+        "uncertainty": 0.6298,
+        "disagreement_js": 0.7104,
+        "automatic_verifier_target": 6,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s11_ev21",
+        "batch_id": "pilot_s11",
+        "checkpoint_id": "pilot_society_s11",
+        "domain": "synergy_composite_val",
+        "priority_score": 2.2004,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.7361,
+          "spatial_slot_rms": 0.6103,
+          "protein_slot_rms": 0.5461
+        },
+        "predicted_class": 1,
+        "peer_predictions": {
+          "spatial_planner": 1,
+          "episodic_memory": 1,
+          "predictive_world": 7,
+          "sensory_integrator": 5,
+          "code_math_reasoner": 3,
+          "resource_regulator": 0
+        },
+        "uncertainty": 0.674,
+        "disagreement_js": 0.6176,
+        "automatic_verifier_target": 4,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s11_ev16",
+        "batch_id": "pilot_s11",
+        "checkpoint_id": "pilot_society_s11",
+        "domain": "synergy_composite_val",
+        "priority_score": 2.2,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.7381,
+          "spatial_slot_rms": 0.556,
+          "protein_slot_rms": 0.6938
+        },
+        "predicted_class": 7,
+        "peer_predictions": {
+          "spatial_planner": 5,
+          "episodic_memory": 7,
+          "predictive_world": 7,
+          "sensory_integrator": 2,
+          "code_math_reasoner": 1,
+          "resource_regulator": 4
+        },
+        "uncertainty": 0.6608,
+        "disagreement_js": 0.6261,
+        "automatic_verifier_target": 5,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s11_ev36",
+        "batch_id": "pilot_s11",
+        "checkpoint_id": "pilot_society_s11",
+        "domain": "synergy_composite_val",
+        "priority_score": 2.166,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.6069,
+          "spatial_slot_rms": 0.65,
+          "protein_slot_rms": 0.6488
+        },
+        "predicted_class": 6,
+        "peer_predictions": {
+          "spatial_planner": 7,
+          "episodic_memory": 3,
+          "predictive_world": 7,
+          "sensory_integrator": 4,
+          "code_math_reasoner": 2,
+          "resource_regulator": 5
+        },
+        "uncertainty": 0.6167,
+        "disagreement_js": 0.6328,
+        "automatic_verifier_target": 2,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s11_ev29",
+        "batch_id": "pilot_s11",
+        "checkpoint_id": "pilot_society_s11",
+        "domain": "synergy_composite_val",
+        "priority_score": 2.1306,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.4557,
+          "spatial_slot_rms": 0.4932,
+          "protein_slot_rms": 0.8358
+        },
+        "predicted_class": 5,
+        "peer_predictions": {
+          "spatial_planner": 3,
+          "episodic_memory": 1,
+          "predictive_world": 7,
+          "sensory_integrator": 4,
+          "code_math_reasoner": 1,
+          "resource_regulator": 6
+        },
+        "uncertainty": 0.67,
+        "disagreement_js": 0.5738,
+        "automatic_verifier_target": 6,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s11_ev41",
+        "batch_id": "pilot_s11",
+        "checkpoint_id": "pilot_society_s11",
+        "domain": "synergy_composite_val",
+        "priority_score": 2.1181,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.4731,
+          "spatial_slot_rms": 0.577,
+          "protein_slot_rms": 0.524
+        },
+        "predicted_class": 0,
+        "peer_predictions": {
+          "spatial_planner": 1,
+          "episodic_memory": 3,
+          "predictive_world": 7,
+          "sensory_integrator": 3,
+          "code_math_reasoner": 4,
+          "resource_regulator": 0
+        },
+        "uncertainty": 0.6898,
+        "disagreement_js": 0.5521,
+        "automatic_verifier_target": 5,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s11_ev04",
+        "batch_id": "pilot_s11",
+        "checkpoint_id": "pilot_society_s11",
+        "domain": "synergy_composite_val",
+        "priority_score": 2.0915,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.7605,
+          "spatial_slot_rms": 0.4942,
+          "protein_slot_rms": 0.5317
+        },
+        "predicted_class": 1,
+        "peer_predictions": {
+          "spatial_planner": 1,
+          "episodic_memory": 0,
+          "predictive_world": 7,
+          "sensory_integrator": 5,
+          "code_math_reasoner": 1,
+          "resource_regulator": 0
+        },
+        "uncertainty": 0.7018,
+        "disagreement_js": 0.5265,
+        "automatic_verifier_target": 2,
+        "automatic_judgement": "verified_error"
+      }
+    ]
+  },
+  {
+    "seed": 29,
+    "events": [
+      {
+        "event_id": "pilot_s29_ev29",
+        "batch_id": "pilot_s29",
+        "checkpoint_id": "pilot_society_s29",
+        "domain": "synergy_composite_val",
+        "priority_score": 2.1478,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 1.0972,
+          "spatial_slot_rms": 0.4431,
+          "protein_slot_rms": 0.6192
+        },
+        "predicted_class": 0,
+        "peer_predictions": {
+          "spatial_planner": 3,
+          "episodic_memory": 6,
+          "predictive_world": 1,
+          "sensory_integrator": 1,
+          "code_math_reasoner": 2,
+          "resource_regulator": 4
+        },
+        "uncertainty": 0.6243,
+        "disagreement_js": 0.6156,
+        "automatic_verifier_target": 3,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s29_ev17",
+        "batch_id": "pilot_s29",
+        "checkpoint_id": "pilot_society_s29",
+        "domain": "synergy_composite_val",
+        "priority_score": 1.9715,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.8167,
+          "spatial_slot_rms": 0.6242,
+          "protein_slot_rms": 0.6148
+        },
+        "predicted_class": 6,
+        "peer_predictions": {
+          "spatial_planner": 7,
+          "episodic_memory": 7,
+          "predictive_world": 3,
+          "sensory_integrator": 4,
+          "code_math_reasoner": 7,
+          "resource_regulator": 3
+        },
+        "uncertainty": 0.5673,
+        "disagreement_js": 0.5361,
+        "automatic_verifier_target": 7,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s29_ev23",
+        "batch_id": "pilot_s29",
+        "checkpoint_id": "pilot_society_s29",
+        "domain": "synergy_composite_val",
+        "priority_score": 1.959,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 1.1191,
+          "spatial_slot_rms": 0.6985,
+          "protein_slot_rms": 0.5217
+        },
+        "predicted_class": 4,
+        "peer_predictions": {
+          "spatial_planner": 5,
+          "episodic_memory": 7,
+          "predictive_world": 1,
+          "sensory_integrator": 4,
+          "code_math_reasoner": 7,
+          "resource_regulator": 3
+        },
+        "uncertainty": 0.6085,
+        "disagreement_js": 0.5004,
+        "automatic_verifier_target": 5,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s29_ev01",
+        "batch_id": "pilot_s29",
+        "checkpoint_id": "pilot_society_s29",
+        "domain": "synergy_composite_val",
+        "priority_score": 1.8959,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.9123,
+          "spatial_slot_rms": 0.4894,
+          "protein_slot_rms": 0.4746
+        },
+        "predicted_class": 3,
+        "peer_predictions": {
+          "spatial_planner": 7,
+          "episodic_memory": 3,
+          "predictive_world": 3,
+          "sensory_integrator": 0,
+          "code_math_reasoner": 6,
+          "resource_regulator": 1
+        },
+        "uncertainty": 0.6327,
+        "disagreement_js": 0.4421,
+        "automatic_verifier_target": 1,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s29_ev27",
+        "batch_id": "pilot_s29",
+        "checkpoint_id": "pilot_society_s29",
+        "domain": "synergy_composite_val",
+        "priority_score": 1.8858,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.8825,
+          "spatial_slot_rms": 0.5552,
+          "protein_slot_rms": 0.5758
+        },
+        "predicted_class": 7,
+        "peer_predictions": {
+          "spatial_planner": 7,
+          "episodic_memory": 5,
+          "predictive_world": 3,
+          "sensory_integrator": 1,
+          "code_math_reasoner": 7,
+          "resource_regulator": 5
+        },
+        "uncertainty": 0.5447,
+        "disagreement_js": 0.4941,
+        "automatic_verifier_target": 3,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s29_ev31",
+        "batch_id": "pilot_s29",
+        "checkpoint_id": "pilot_society_s29",
+        "domain": "synergy_composite_val",
+        "priority_score": 1.8053,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.7948,
+          "spatial_slot_rms": 0.6864,
+          "protein_slot_rms": 0.4629
+        },
+        "predicted_class": 7,
+        "peer_predictions": {
+          "spatial_planner": 5,
+          "episodic_memory": 7,
+          "predictive_world": 1,
+          "sensory_integrator": 5,
+          "code_math_reasoner": 7,
+          "resource_regulator": 6
+        },
+        "uncertainty": 0.6128,
+        "disagreement_js": 0.3949,
+        "automatic_verifier_target": 5,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s29_ev12",
+        "batch_id": "pilot_s29",
+        "checkpoint_id": "pilot_society_s29",
+        "domain": "synergy_composite_val",
+        "priority_score": 1.7429,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 0.4776,
+          "spatial_slot_rms": 0.465,
+          "protein_slot_rms": 0.6152
+        },
+        "predicted_class": 5,
+        "peer_predictions": {
+          "spatial_planner": 4,
+          "episodic_memory": 7,
+          "predictive_world": 6,
+          "sensory_integrator": 5,
+          "code_math_reasoner": 5,
+          "resource_regulator": 1
+        },
+        "uncertainty": 0.705,
+        "disagreement_js": 0.2919,
+        "automatic_verifier_target": 4,
+        "automatic_judgement": "verified_error"
+      },
+      {
+        "event_id": "pilot_s29_ev05",
+        "batch_id": "pilot_s29",
+        "checkpoint_id": "pilot_society_s29",
+        "domain": "synergy_composite_val",
+        "priority_score": 1.7414,
+        "priority_reason": "high_disagreement",
+        "observation_summary": {
+          "math_slot_rms": 1.2079,
+          "spatial_slot_rms": 0.6321,
+          "protein_slot_rms": 0.641
+        },
+        "predicted_class": 7,
+        "peer_predictions": {
+          "spatial_planner": 7,
+          "episodic_memory": 7,
+          "predictive_world": 1,
+          "sensory_integrator": 0,
+          "code_math_reasoner": 2,
+          "resource_regulator": 2
+        },
+        "uncertainty": 0.64,
+        "disagreement_js": 0.3342,
+        "automatic_verifier_target": 1,
+        "automatic_judgement": "verified_error"
+      }
+    ]
+  }
+]

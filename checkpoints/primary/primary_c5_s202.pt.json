@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "primary_c5_lasting_transfer_s202",
+  "module_id": "host_connectome_s202",
+  "seed": 202,
+  "weights_sha256": "9b4eea6b3441b7f4c13273b6cceb77c58ad9cd1ab264020954d46a8490eec120",
+  "file_sha256": "f38f46b29d9ed0226757450df9bde4335a4ff5e4bc537663b3b24050ce0d0afa",
+  "size_bytes": 108328,
+  "parent_checkpoint_id": "primary_host_base_s202",
+  "metadata": {
+    "condition": "C5_TEMP_TEACHER_TRANSFER",
+    "disconnected_synergy_acc": 0.5469
+  }
+}

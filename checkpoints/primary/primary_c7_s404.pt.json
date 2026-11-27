@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "primary_c7_permanent_graft_s404",
+  "module_id": "host_connectome_s404",
+  "seed": 404,
+  "weights_sha256": "ca0c891a04b73dd8b34b71fd12f37a684b465966827fd16ce49b9a27ebd1a45c",
+  "file_sha256": "f127865be072dc31dd622e6d0641fffec617ec48cce05f16d8de83470a171319",
+  "size_bytes": 133920,
+  "parent_checkpoint_id": "primary_host_base_s404",
+  "metadata": {
+    "condition": "C7_PERMANENT_GRAFT",
+    "added_params": 4659
+  }
+}

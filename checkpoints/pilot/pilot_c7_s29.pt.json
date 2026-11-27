@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "pilot_c7_permanent_graft_s29",
+  "module_id": "host_connectome_s29",
+  "seed": 29,
+  "weights_sha256": "04b62c91e3f53dbf8c249887a7ffef65915a861ba708dca55adcd92b2d42defb",
+  "file_sha256": "72824b90045b866145604abe844bd42ee696bc7b9e8be6af797e8a13e957f2a8",
+  "size_bytes": 133779,
+  "parent_checkpoint_id": "pilot_host_base_s29",
+  "metadata": {
+    "condition": "C7_PERMANENT_GRAFT",
+    "added_params": 4659
+  }
+}

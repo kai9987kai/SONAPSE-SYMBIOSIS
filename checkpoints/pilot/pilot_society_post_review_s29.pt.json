@@ -1,0 +1,17 @@
+{
+  "checkpoint_id": "pilot_society_post_review_s29",
+  "module_id": "cooperative_society",
+  "seed": 29,
+  "weights_sha256": "20292190d4b05a90e6b583005172304082d66751f7a4a410bb7a046e73a91aca",
+  "file_sha256": "fa4e90d3ee7cb9a5d8b793912fe7721af83e1629b9dd8b449105f0779a7ac488",
+  "size_bytes": 926251,
+  "parent_checkpoint_id": "pilot_society_s29",
+  "metadata": {
+    "pre_val_accuracy": 0.5417,
+    "post_val_accuracy": 0.625,
+    "validation_accepted": true,
+    "reviewed_count": 8,
+    "antigravity_direct_count": 6,
+    "automated_count": 2
+  }
+}

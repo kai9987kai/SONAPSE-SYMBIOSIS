@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "primary_c7_permanent_graft_s101",
+  "module_id": "host_connectome_s101",
+  "seed": 101,
+  "weights_sha256": "46705ffad5cf4cf1dfe129f02a555d7fb4bd8bae51c11d47f80a6d46c52189e7",
+  "file_sha256": "d187c8c197a3c0a90d64bca1226e808db7ecb37d6746c750b7d8e957aa97cf59",
+  "size_bytes": 133920,
+  "parent_checkpoint_id": "primary_host_base_s101",
+  "metadata": {
+    "condition": "C7_PERMANENT_GRAFT",
+    "added_params": 4659
+  }
+}

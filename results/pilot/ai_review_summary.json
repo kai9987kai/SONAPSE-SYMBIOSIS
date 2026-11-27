@@ -1,0 +1,353 @@
+{
+  "batch_outcomes": [
+    {
+      "pre_val_accuracy": 0.375,
+      "post_val_accuracy": 0.5625,
+      "validation_accepted": true,
+      "reviewed_count": 8,
+      "antigravity_direct_count": 6,
+      "automated_count": 2,
+      "seed": 11
+    },
+    {
+      "pre_val_accuracy": 0.5417,
+      "post_val_accuracy": 0.625,
+      "validation_accepted": true,
+      "reviewed_count": 8,
+      "antigravity_direct_count": 6,
+      "automated_count": 2,
+      "seed": 29
+    }
+  ],
+  "records": [
+    {
+      "event_id": "pilot_s11_ev16",
+      "checkpoint_id": "pilot_society_s11",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "bounded_trust_edit",
+      "rationale": "Direct Antigravity inspection: predictive_world collapsed onto class 7 across 7/8 Seed-11 disagreement errors, overriding spatial_planner's exact prediction (5) on ev16.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "predictive_world": -0.2,
+          "code_math_reasoner": 0.15,
+          "resource_regulator": 0.1
+        },
+        "corrective_count": 4,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.375,
+      "post_val_accuracy": 0.5625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788834.760462
+    },
+    {
+      "event_id": "pilot_s11_ev36",
+      "checkpoint_id": "pilot_society_s11",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "bounded_trust_edit",
+      "rationale": "Direct Antigravity inspection: code_math_reasoner predicted verified target 2 on ev36 while predictive_world mode-collapsed to 7; boosting code_math_reasoner trust.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "predictive_world": -0.2,
+          "code_math_reasoner": 0.15,
+          "resource_regulator": 0.1
+        },
+        "corrective_count": 4,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.375,
+      "post_val_accuracy": 0.5625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788834.7673564
+    },
+    {
+      "event_id": "pilot_s11_ev29",
+      "checkpoint_id": "pilot_society_s11",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "bounded_trust_edit",
+      "rationale": "Direct Antigravity inspection: resource_regulator connectome predicted verified target 6 on ev29 despite high cross-brain JS divergence (0.574).",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "predictive_world": -0.2,
+          "code_math_reasoner": 0.15,
+          "resource_regulator": 0.1
+        },
+        "corrective_count": 4,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.375,
+      "post_val_accuracy": 0.5625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788834.775403
+    },
+    {
+      "event_id": "pilot_s11_ev46",
+      "checkpoint_id": "pilot_society_s11",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "alternative_demonstration",
+      "rationale": "Direct Antigravity inspection: extreme 6-way disagreement (JS=0.731, no peer hit target 2); queue bounded corrective demonstration on validation calibration item.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "predictive_world": -0.2,
+          "code_math_reasoner": 0.15,
+          "resource_regulator": 0.1
+        },
+        "corrective_count": 4,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.375,
+      "post_val_accuracy": 0.5625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788834.7773697
+    },
+    {
+      "event_id": "pilot_s11_ev23",
+      "checkpoint_id": "pilot_society_s11",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "alternative_demonstration",
+      "rationale": "Direct Antigravity inspection: high JS divergence (0.710) with predictive_world stuck at 7 and target=6; queue bounded corrective calibration step.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "predictive_world": -0.2,
+          "code_math_reasoner": 0.15,
+          "resource_regulator": 0.1
+        },
+        "corrective_count": 4,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.375,
+      "post_val_accuracy": 0.5625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788834.7773697
+    },
+    {
+      "event_id": "pilot_s11_ev21",
+      "checkpoint_id": "pilot_society_s11",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "relabel",
+      "rationale": "Direct Antigravity inspection: spatial_planner and episodic_memory both output 1 on target 4 (missing bit-2 math gate); relabel for router bus alignment.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "predictive_world": -0.2,
+          "code_math_reasoner": 0.15,
+          "resource_regulator": 0.1
+        },
+        "corrective_count": 4,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.375,
+      "post_val_accuracy": 0.5625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788834.7794814
+    },
+    {
+      "event_id": "pilot_s11_ev41",
+      "checkpoint_id": "pilot_society_s11",
+      "reviewer_kind": "automated_verifier",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "relabel",
+      "rationale": "Automated deterministic verifier flagged class 0 != target 5 under high uncertainty (0.690).",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "predictive_world": -0.2,
+          "code_math_reasoner": 0.15,
+          "resource_regulator": 0.1
+        },
+        "corrective_count": 4,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.375,
+      "post_val_accuracy": 0.5625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788834.7794814
+    },
+    {
+      "event_id": "pilot_s11_ev04",
+      "checkpoint_id": "pilot_society_s11",
+      "reviewer_kind": "automated_verifier",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "reject",
+      "rationale": "Automated deterministic verifier rejected prediction 1 (target 2, uncertainty 0.702) without weight edit.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "predictive_world": -0.2,
+          "code_math_reasoner": 0.15,
+          "resource_regulator": 0.1
+        },
+        "corrective_count": 4,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.375,
+      "post_val_accuracy": 0.5625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788834.7794814
+    },
+    {
+      "event_id": "pilot_s29_ev31",
+      "checkpoint_id": "pilot_society_s29",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "bounded_trust_edit",
+      "rationale": "Direct Antigravity inspection: spatial_planner accurately predicted targets across 5/8 Seed-29 high-disagreement events (ev29, ev17, ev23, ev31, ev12) including agreement with sensory_integrator on ev31.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "spatial_planner": 0.2,
+          "episodic_memory": -0.2
+        },
+        "corrective_count": 5,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.5417,
+      "post_val_accuracy": 0.625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788836.4645302
+    },
+    {
+      "event_id": "pilot_s29_ev12",
+      "checkpoint_id": "pilot_society_s29",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "bounded_trust_edit",
+      "rationale": "Direct Antigravity inspection: episodic_memory repeatedly emitted stale class 7 across 5/8 error events (ev17, ev23, ev31, ev12, ev05), biasing shared bus away from spatial_planner.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "spatial_planner": 0.2,
+          "episodic_memory": -0.2
+        },
+        "corrective_count": 5,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.5417,
+      "post_val_accuracy": 0.625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788836.4645302
+    },
+    {
+      "event_id": "pilot_s29_ev17",
+      "checkpoint_id": "pilot_society_s29",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "relabel",
+      "rationale": "Direct Antigravity inspection: 3 peers (spatial_planner, episodic_memory, code_math_reasoner) agreed on true target 7 yet shared_bus output 6; align bus readout.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "spatial_planner": 0.2,
+          "episodic_memory": -0.2
+        },
+        "corrective_count": 5,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.5417,
+      "post_val_accuracy": 0.625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788836.4645302
+    },
+    {
+      "event_id": "pilot_s29_ev29",
+      "checkpoint_id": "pilot_society_s29",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "alternative_demonstration",
+      "rationale": "Direct Antigravity inspection: spatial_planner hit target 3 while bus predicted 0 (JS=0.616); supply corrective bus demonstration.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "spatial_planner": 0.2,
+          "episodic_memory": -0.2
+        },
+        "corrective_count": 5,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.5417,
+      "post_val_accuracy": 0.625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788836.4645302
+    },
+    {
+      "event_id": "pilot_s29_ev23",
+      "checkpoint_id": "pilot_society_s29",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "alternative_demonstration",
+      "rationale": "Direct Antigravity inspection: spatial_planner hit target 5 while bus predicted 4 (off by bio-bit); supply corrective bus demonstration.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "spatial_planner": 0.2,
+          "episodic_memory": -0.2
+        },
+        "corrective_count": 5,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.5417,
+      "post_val_accuracy": 0.625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788836.4645302
+    },
+    {
+      "event_id": "pilot_s29_ev01",
+      "checkpoint_id": "pilot_society_s29",
+      "reviewer_kind": "antigravity_direct_session",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "relabel",
+      "rationale": "Direct Antigravity inspection: resource_regulator connectome isolated target 1 while conventional peers split across 3/6/7.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "spatial_planner": 0.2,
+          "episodic_memory": -0.2
+        },
+        "corrective_count": 5,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.5417,
+      "post_val_accuracy": 0.625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788836.4645302
+    },
+    {
+      "event_id": "pilot_s29_ev27",
+      "checkpoint_id": "pilot_society_s29",
+      "reviewer_kind": "automated_verifier",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "relabel",
+      "rationale": "Automated deterministic verifier flagged pred 7 != target 3.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "spatial_planner": 0.2,
+          "episodic_memory": -0.2
+        },
+        "corrective_count": 5,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.5417,
+      "post_val_accuracy": 0.625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788836.4645302
+    },
+    {
+      "event_id": "pilot_s29_ev05",
+      "checkpoint_id": "pilot_society_s29",
+      "reviewer_kind": "automated_verifier",
+      "automatic_judgement": "verified_error",
+      "supervisor_decision": "reject",
+      "rationale": "Automated deterministic verifier rejected pred 7 != target 1.",
+      "resulting_intervention": {
+        "trust_deltas": {
+          "spatial_planner": 0.2,
+          "episodic_memory": -0.2
+        },
+        "corrective_count": 5,
+        "rolled_back": false
+      },
+      "pre_val_accuracy": 0.5417,
+      "post_val_accuracy": 0.625,
+      "validation_accepted": true,
+      "timestamp_utc": 1795788836.4645302
+    }
+  ],
+  "journal_chain_verified": true
+}

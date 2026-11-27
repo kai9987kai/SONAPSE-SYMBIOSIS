@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "smoke_c7_permanent_graft_s7",
+  "module_id": "host_connectome_s7",
+  "seed": 7,
+  "weights_sha256": "478a3a3b745f63db992211d4064236fb092ed6273d4e102961d9bade64438dde",
+  "file_sha256": "e5e90cf2b2484e6d2e57d01c878c478131e8aff4b46f62b904578cd0c0c28f91",
+  "size_bytes": 81828,
+  "parent_checkpoint_id": "smoke_host_base_s7",
+  "metadata": {
+    "condition": "C7_PERMANENT_GRAFT",
+    "added_params": 3843
+  }
+}

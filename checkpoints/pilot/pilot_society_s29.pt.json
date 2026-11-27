@@ -1,0 +1,10 @@
+{
+  "checkpoint_id": "pilot_society_s29",
+  "module_id": "cooperative_society",
+  "seed": 29,
+  "weights_sha256": "6ee4d5d791579348945471f29fc84c6913949a6c5ba10e0839feae914f0c31c9",
+  "file_sha256": "fc3f04d312ae161df8825fd20830e479c2b2fc06fb2c13794f121af297c1efc3",
+  "size_bytes": 924299,
+  "parent_checkpoint_id": null,
+  "metadata": {}
+}

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>SONAPSE-SYMBIOSIS · Cooperative Connectome & Grafting Observatory</title>
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --bg-dark: #0b1120;
+      --surface-light: #ffffff;
+      --surface-dark: #131c31;
+      --text-light: #0f172a;
+      --text-dark: #e2e8f0;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --border-light: #cbd5e1;
+      --border-dark: #263554;
+      --accent-light: #0284c7;
+      --accent-dark: #38bdf8;
+      --ok-light: #059669;
+      --ok-dark: #34d399;
+      --warn-light: #d97706;
+      --warn-dark: #fbbf24;
+      --err-light: #dc2626;
+      --err-dark: #f87171;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --ok: var(--ok-light);
+      --warn: var(--warn-light);
+      --err: var(--err-light);
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --ok: var(--ok-dark);
+        --warn: var(--warn-dark);
+        --err: var(--err-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --err: light-dark(var(--err-light), var(--err-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      padding: 1rem 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-block-start: 0.2rem;
+    }
+
+    main {
+      padding: 0 1.5rem 2rem;
+    }
+
+    /* Single-row scrollable accessible tablist */
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      border-block-end: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 0.5rem 0.5rem 0 0;
+      scroll-snap-type: inline proximity;
+    }
+
+    [role="tab"] {
+      flex: none;
+      scroll-snap-align: start;
+      position: relative;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 0.85rem 1.15rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    /* Keep styles off [role="tabpanel"] itself so hidden="until-found" renders zero box strip */
+    .panel-stack {
+      display: grid;
+    }
+
+    [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    .panel-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-block-start: 0;
+      border-radius: 0 0 0.5rem 0.5rem;
+      padding: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+    }
+    .badge-ok { color: var(--ok); border-color: var(--ok); }
+    .badge-warn { color: var(--warn); border-color: var(--warn); }
+    .badge-err { color: var(--err); border-color: var(--err); }
+
+    /* Responsive table with container queries & sticky headers */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(520px, 75vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+    }
+
+    caption {
+      text-align: start;
+      font-weight: 600;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 0.55rem 0.75rem;
+      text-align: start;
+      border-block-end: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface);
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-weight: 600;
+    }
+
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; white-space: normal; }
+      thead { display: none; }
+      tr { margin-block-end: 1rem; border: 1px solid var(--border); }
+      tbody th { position: sticky; inset-block-start: 0; z-index: 2; }
+      td:nth-child(2)::before { content: var(--label-2, "Col 2") ": "; font-weight: 600; }
+      td:nth-child(3)::before { content: var(--label-3, "Col 3") ": "; font-weight: 600; }
+      td:nth-child(4)::before { content: var(--label-4, "Col 4") ": "; font-weight: 600; }
+      td:nth-child(5)::before { content: var(--label-5, "Col 5") ": "; font-weight: 600; }
+      td:nth-child(6)::before { content: var(--label-6, "Col 6") ": "; font-weight: 600; }
+    }
+
+    svg.viz {
+      width: 100%;
+      height: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-block-end: 0.85rem;
+    }
+
+    button.filter-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.35rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    button.filter-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    pre.log-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      padding: 0.85rem;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      max-block-size: 360px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SONAPSE-SYMBIOSIS · Research Observatory</h1>
+      <p class="subtitle">Cooperative Connectomes, Temporary Symbiosis, Aligned Circuit Grafting &amp; Antipode Failure Telemetry</p>
+    </div>
+    <div id="source-badge" class="badge badge-ok">Loading measured artifacts…</div>
+  </header>
+
+  <section class="kpi-strip" aria-label="Primary experimental summary metrics">
+    <div class="kpi-card">
+      <div class="kpi-label">C4 Temp Tool (Conn → Disc)</div>
+      <div class="kpi-val" id="kpi-c4">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">C5 Teacher Transfer (Post-Disc)</div>
+      <div class="kpi-val" id="kpi-c5">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">C7 Permanent Graft (Post-Disc)</div>
+      <div class="kpi-val" id="kpi-c7">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Host Native Skill Retention</div>
+      <div class="kpi-val" id="kpi-ret">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Calibrated Abstain (M5)</div>
+      <div class="kpi-val" id="kpi-m5">—</div>
+    </div>
+  </section>
+
+  <main>
+    <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Observatory panels">
+      <button type="button" role="tab" id="tab-results" aria-selected="true" focusgroupstart>1. Disconnection &amp; Baselines</button>
+      <button type="button" role="tab" id="tab-patch" aria-selected="false">2. Network Patch Panel</button>
+      <button type="button" role="tab" id="tab-traces" aria-selected="false">3. Live Signal &amp; Delay Traces</button>
+      <button type="button" role="tab" id="tab-memory" aria-selected="false">4. Shared Memory &amp; Antipode</button>
+      <button type="button" role="tab" id="tab-negotiate" aria-selected="false">5. Negotiation &amp; AI Review</button>
+      <button type="button" role="tab" id="tab-lifecycle" aria-selected="false">6. Lifecycle Timeline</button>
+    </div>
+
+    <div class="panel-stack">
+      <!-- Panel 1: Before/After Disconnection & Statistical Suite -->
+      <div role="tabpanel" id="panel-results" aria-labelledby="tab-results" tabindex="0">
+        <div class="panel-inner">
+          <div tabindex="0" role="region" aria-labelledby="arms-caption" class="table-wrapper" style="margin-block-end: 1.25rem;">
+            <table style="--label-2:'Connected Acc'; --label-3:'Post-Disconnect Acc'; --label-4:'Native Retention'; --label-5:'Multi-Task Acc'; --label-6:'Wire Bits';">
+              <caption id="arms-caption">Measured 9-Arm Comparison Across Paired Replicates (Mean ± SD)</caption>
+              <thead>
+                <tr>
+                  <th>Condition / Baseline</th>
+                  <th>Connected Synergy</th>
+                  <th>Post-Disconnect Synergy</th>
+                  <th>Native Retention</th>
+                  <th>5-Domain Multi-Task</th>
+                  <th>Wire Bits / Item</th>
+                </tr>
+              </thead>
+              <tbody id="arms-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <div tabindex="0" role="region" aria-labelledby="stats-caption" class="table-wrapper">
+              <table style="--label-2:'Mean Δ'; --label-3:'Cohen dz'; --label-4:'Holm p'; --label-5:'Sig';">
+                <caption id="stats-caption">Preregistered Paired Comparisons (Holm-Bonferroni Adjusted)</caption>
+                <thead>
+                  <tr>
+                    <th>Hypothesis Comparison</th>
+                    <th>Mean Δ</th>
+                    <th>Cohen's dz</th>
+                    <th>Holm p-val</th>
+                    <th>α=0.05</th>
+                  </tr>
+                </thead>
+                <tbody id="stats-tbody"></tbody>
+              </table>
+            </div>
+
+            <div>
+              <h3 style="margin-top:0; font-size:0.95rem;">Causal Leave-One-Module-Out (LOMO) &amp; Graft Controls</h3>
+              <pre class="log-box" id="ablations-box"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Visual Network Patch Panel -->
+      <div role="tabpanel" id="panel-patch" aria-labelledby="tab-patch" hidden="until-found">
+        <div class="panel-inner">
+          <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">
+            Interactive SVG patchbay showing the Host Sparse Connectome, 6 Specialized Mini-Brains, Supermix Donor Bridges, active Spectra channels, and private-vs-shared state isolation boundaries.
+          </p>
+          <svg id="patch-svg" class="viz" viewBox="0 0 880 420" role="img" aria-label="Network patch panel diagram"></svg>
+        </div>
+      </div>
+
+      <!-- Panel 3: Live Signal Traces & Delay Sweep -->
+      <div role="tabpanel" id="panel-traces" aria-labelledby="tab-traces" hidden="until-found">
+        <div class="panel-inner">
+          <div class="grid-2">
+            <div>
+              <h3 style="margin-top:0; font-size:0.95rem;">Bidirectional Latent Norm &amp; Uncertainty Trace</h3>
+              <svg id="trace-svg" class="viz" viewBox="0 0 500 260" role="img" aria-label="Signal trace plot"></svg>
+            </div>
+            <div>
+              <h3 style="margin-top:0; font-size:0.95rem;">Asynchronous Delay Queue Stability Assay</h3>
+              <div tabindex="0" role="region" aria-labelledby="delay-caption" class="table-wrapper">
+                <table style="--label-2:'Coop Acc'; --label-3:'Post-Disc Acc'; --label-4:'Max Norm'; --label-5:'Stable';">
+                  <caption id="delay-caption">Host Stability Across Packet Delays (0–8 Steps)</caption>
+                  <thead>
+                    <tr>
+                      <th>Delay Steps</th>
+                      <th>Connected Acc</th>
+                      <th>Post-Disc Host</th>
+                      <th>Max Latent Norm</th>
+                      <th>Finite &amp; Intact</th>
+                    </tr>
+                  </thead>
+                  <tbody id="delay-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Shared Memory Browser & Antipode Records -->
+      <div role="tabpanel" id="panel-memory" aria-labelledby="tab-memory" hidden="until-found">
+        <div class="panel-inner">
+          <div class="filter-bar" role="group" aria-label="Memory visibility filter">
+            <button type="button" class="filter-btn" data-mem="ALL" aria-pressed="true">All Entries</button>
+            <button type="button" class="filter-btn" data-mem="SHARED" aria-pressed="false">Shared</button>
+            <button type="button" class="filter-btn" data-mem="CONFLICTING" aria-pressed="false">Conflicting</button>
+            <button type="button" class="filter-btn" data-mem="QUARANTINED" aria-pressed="false">Quarantined</button>
+          </div>
+          <div class="grid-2">
+            <div tabindex="0" role="region" aria-labelledby="mem-caption" class="table-wrapper">
+              <table style="--label-2:'Owner'; --label-3:'Claim'; --label-4:'Visibility'; --label-5:'Quarantined';">
+                <caption id="mem-caption">Provenance Knowledge Pool Browser</caption>
+                <thead>
+                  <tr>
+                    <th>Entry Key</th>
+                    <th>Owner</th>
+                    <th>Claim (Conf)</th>
+                    <th>Visibility</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="mem-tbody"></tbody>
+              </table>
+            </div>
+            <div>
+              <h3 style="margin-top:0; font-size:0.95rem;">Quarantined Antipode Negative-Experience Records</h3>
+              <pre class="log-box" id="antipode-box"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 5: Negotiation Log & AI Supervision Console -->
+      <div role="tabpanel" id="panel-negotiate" aria-labelledby="tab-negotiate" hidden="until-found">
+        <div class="panel-inner">
+          <div class="grid-2">
+            <div>
+              <h3 style="margin-top:0; font-size:0.95rem;">Genuine Antigravity Direct Event-Batch Reviews vs Automated Verifier</h3>
+              <pre class="log-box" id="ai-review-box"></pre>
+            </div>
+            <div>
+              <h3 style="margin-top:0; font-size:0.95rem;">Epistemic Arbitration &amp; Peer Claim Logs</h3>
+              <pre class="log-box" id="claims-box"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 6: Connection Lifecycle Timeline -->
+      <div role="tabpanel" id="panel-lifecycle" aria-labelledby="tab-lifecycle" hidden="until-found">
+        <div class="panel-inner">
+          <div tabindex="0" role="region" aria-labelledby="life-caption" class="table-wrapper">
+            <table style="--label-2:'From'; --label-3:'To State'; --label-4:'Details';">
+              <caption id="life-caption">Controlled 9-Stage Symbiosis Connection Lifecycle Audit Trail</caption>
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>From State</th>
+                  <th>To State</th>
+                  <th>Verified Telemetry &amp; SHA-256 Digests</th>
+                </tr>
+              </thead>
+              <tbody id="lifecycle-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="data_bundle.js"></script>
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function selectTab(selected, focusIt) {
+        for (const tab of tabs) {
+          const isSel = tab === selected;
+          tab.setAttribute('aria-selected', String(isSel));
+          tab.toggleAttribute('focusgroupstart', isSel);
+          tab.tabIndex = isSel ? 0 : -1;
+        }
+        for (const panel of panels) {
+          const isMatch = panel.getAttribute('aria-labelledby') === selected.id;
+          if (isMatch) {
+            panel.hidden = false;
+            panel.tabIndex = 0;
+          } else {
+            panel.hidden = 'until-found';
+            panel.removeAttribute('tabindex');
+          }
+        }
+        if (focusIt) selected.focus();
+        selected.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+            selectTab(next, true);
+          }
+        });
+      });
+
+      panels.forEach((panel) => {
+        panel.addEventListener('beforematch', () => {
+          const tab = document.getElementById(panel.getAttribute('aria-labelledby'));
+          if (tab) selectTab(tab, false);
+        });
+      });
+
+      function renderDashboard(D) {
+        if (!D || !D.aggregated_arms) {
+          document.getElementById('source-badge').textContent = 'Run generate_report_and_plots.py to populate';
+          return;
+        }
+        document.getElementById('source-badge').textContent =
+          `Verified Primary Data · N=${D.n_replicates} Paired Seeds (${D.seeds.join(', ')})`;
+
+        const A = D.aggregated_arms;
+        const c4 = A.C4_TEMP_JOINT_INFERENCE;
+        const c5 = A.C5_TEMP_TEACHER_TRANSFER;
+        const c7 = A.C7_PERMANENT_GRAFT;
+        const m5 = D.hallucination_arbitration.M5_CALIBRATED_ABSTENTION;
+
+        document.getElementById('kpi-c4').textContent =
+          `${(c4.connected_synergy_acc.mean * 100).toFixed(1)}% → ${(c4.disconnected_synergy_acc.mean * 100).toFixed(1)}%`;
+        document.getElementById('kpi-c5').textContent =
+          `${(c5.disconnected_synergy_acc.mean * 100).toFixed(1)}% ± ${(c5.disconnected_synergy_acc.sd * 100).toFixed(1)}%`;
+        document.getElementById('kpi-c7').textContent =
+          `${(c7.disconnected_synergy_acc.mean * 100).toFixed(1)}% ± ${(c7.disconnected_synergy_acc.sd * 100).toFixed(1)}%`;
+        document.getElementById('kpi-ret').textContent =
+          `${(c5.native_retention_acc.mean * 100).toFixed(1)}% (C5)`;
+        document.getElementById('kpi-m5').textContent =
+          `${(m5.unanswerable_abstain_rate.mean * 100).toFixed(1)}% abstain`;
+
+        const armsBody = document.getElementById('arms-tbody');
+        armsBody.innerHTML = '';
+        for (const [name, st] of Object.entries(A)) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <th>${name}</th>
+            <td>${(st.connected_synergy_acc.mean * 100).toFixed(1)}% ± ${(st.connected_synergy_acc.sd * 100).toFixed(1)}%</td>
+            <td><strong>${(st.disconnected_synergy_acc.mean * 100).toFixed(1)}%</strong> ± ${(st.disconnected_synergy_acc.sd * 100).toFixed(1)}%</td>
+            <td>${(st.native_retention_acc.mean * 100).toFixed(1)}% (Δ=${(st.forgetting_delta.mean * 100).toFixed(1)}%)</td>
+            <td>${(st.multitask_acc.mean * 100).toFixed(1)}%</td>
+            <td>${st.mean_wire_bits.toFixed(0)} b</td>
+          `;
+          armsBody.appendChild(tr);
+        }
+
+        const stBody = document.getElementById('stats-tbody');
+        stBody.innerHTML = '';
+        for (const c of D.statistical_comparisons) {
+          const tr = document.createElement('tr');
+          const badge = c.significant_alpha_05
+            ? '<span class="badge badge-ok">SIG</span>'
+            : '<span class="badge badge-warn">NS</span>';
+          tr.innerHTML = `
+            <th>${c.comparison}</th>
+            <td>${c.mean_diff >= 0 ? '+' : ''}${(c.mean_diff * 100).toFixed(2)}%</td>
+            <td>${c.cohens_dz.toFixed(2)}</td>
+            <td>${c.p_holm_adjusted.toFixed(5)}</td>
+            <td>${badge}</td>
+          `;
+          stBody.appendChild(tr);
+        }
+
+        document.getElementById('ablations-box').textContent = JSON.stringify({
+          causal_lomo_drops: D.sample_seed.society_and_ablations.lomo_accuracy_drops,
+          regulatory_state: D.sample_seed.society_and_ablations.regulatory_state,
+          graft_negative_controls: D.graft_negative_controls,
+          bidirectional_transfer: D.bidirectional_transfer
+        }, null, 2);
+
+        // Render Patch Panel SVG
+        const pSvg = document.getElementById('patch-svg');
+        const brains = [
+          ['mb_spatial_planner', 120, 75],
+          ['mb_episodic_memory', 120, 155],
+          ['mb_predictive_world', 120, 235],
+          ['mb_sensory_integrator', 120, 315],
+          ['mb_code_math_reasoner', 750, 115],
+          ['mb_resource_regulator', 750, 265]
+        ];
+        let svgHtml = `
+          <rect x="340" y="135" width="200" height="130" rx="12" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <text x="440" y="165" text-anchor="middle" fill="currentColor" font-weight="700" font-size="13">Host Sparse Connectome</text>
+          <text x="440" y="188" text-anchor="middle" fill="currentColor" font-size="11">Private: v_soma, v_dend, adapt_w</text>
+          <text x="440" y="208" text-anchor="middle" fill="currentColor" font-size="11">Shared Port: Spectra 64-D + Uncert</text>
+          <text x="440" y="232" text-anchor="middle" fill="#10b981" font-size="11">Graft Slot: k=24 Aligned Units</text>
+        `;
+        for (const [bname, bx, by] of brains) {
+          const ex = bx < 400 ? bx + 90 : bx - 90;
+          const hx = bx < 400 ? 340 : 540;
+          svgHtml += `
+            <line x1="${ex}" y1="${by}" x2="${hx}" y2="200" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <rect x="${bx - 90}" y="${by - 24}" width="180" height="48" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="${bx}" y="${by + 4}" text-anchor="middle" fill="currentColor" font-size="11.5">${bname}</text>
+          `;
+        }
+        pSvg.innerHTML = svgHtml;
+
+        // Render Trace SVG
+        const traces = D.sample_seed.signal_traces || [];
+        const tSvg = document.getElementById('trace-svg');
+        if (traces.length > 1) {
+          const maxN = Math.max(2.0, ...traces.map(t => Math.max(t.host_latent_norm, t.guest_latent_norm)));
+          const ptsH = traces.map((t, i) => `${40 + (i / (traces.length - 1)) * 430},${220 - (t.host_latent_norm / maxN) * 180}`).join(' ');
+          const ptsG = traces.map((t, i) => `${40 + (i / (traces.length - 1)) * 430},${220 - (t.guest_latent_norm / maxN) * 180}`).join(' ');
+          tSvg.innerHTML = `
+            <line x1="40" y1="220" x2="475" y2="220" stroke="currentColor" stroke-opacity="0.4"/>
+            <polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="${ptsH}"/>
+            <polyline fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="4,3" points="${ptsG}"/>
+            <text x="50" y="26" fill="#38bdf8" font-size="11">― Host Shared Latent Norm</text>
+            <text x="235" y="26" fill="#34d399" font-size="11">-- Guest Bridged Latent Norm</text>
+          `;
+        }
+
+        // Delay table
+        const dBody = document.getElementById('delay-tbody');
+        dBody.innerHTML = '';
+        for (const d of (D.sample_seed.async_delay_sweep || [])) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <th>${d.delay_steps} steps</th>
+            <td>${(d.cooperative_accuracy * 100).toFixed(1)}%</td>
+            <td>${(d.post_disconnect_host_accuracy * 100).toFixed(1)}%</td>
+            <td>${d.max_host_latent_norm.toFixed(3)}</td>
+            <td><span class="badge badge-ok">${d.finite_stable && d.host_weights_intact ? 'VERIFIED' : 'WARN'}</span></td>
+          `;
+          dBody.appendChild(tr);
+        }
+
+        // Memory Pool Browser
+        const allMem = (D.sample_seed.memory_contamination && D.sample_seed.memory_contamination.sample_pool_entries) || [];
+        function renderMem(filter) {
+          const mBody = document.getElementById('mem-tbody');
+          mBody.innerHTML = '';
+          const rows = allMem.filter(e => {
+            if (filter === 'ALL') return true;
+            if (filter === 'QUARANTINED') return e.quarantined;
+            return e.visibility === filter;
+          });
+          for (const e of rows) {
+            const tr = document.createElement('tr');
+            const stBadge = e.quarantined
+              ? '<span class="badge badge-err">QUARANTINED</span>'
+              : '<span class="badge badge-ok">ACTIVE</span>';
+            tr.innerHTML = `
+              <th>${e.key_signature}</th>
+              <td>${e.owner_module}</td>
+              <td>Class ${e.claim_class} (${(e.confidence * 100).toFixed(0)}%)</td>
+              <td>${e.visibility}</td>
+              <td>${stBadge}</td>
+            `;
+            mBody.appendChild(tr);
+          }
+        }
+        renderMem('ALL');
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+            btn.setAttribute('aria-pressed', 'true');
+            renderMem(btn.dataset.mem);
+          });
+        });
+
+        document.getElementById('antipode-box').textContent = JSON.stringify(D.antipode_sample.slice(0, 6), null, 2);
+        document.getElementById('ai-review-box').textContent = JSON.stringify(D.ai_review_summary, null, 2);
+        document.getElementById('claims-box').textContent = JSON.stringify(D.sample_seed.claim_logs_sample.slice(0, 8), null, 2);
+
+        // Lifecycle Timeline
+        const lBody = document.getElementById('lifecycle-tbody');
+        lBody.innerHTML = '';
+        (D.sample_seed.lifecycle_timeline || []).forEach((ev, idx) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <th>#${idx + 1}</th>
+            <td>${ev.from_state || 'INIT'}</td>
+            <td><span class="badge badge-ok">${ev.to_state}</span></td>
+            <td><code>${JSON.stringify(ev.details)}</code></td>
+          `;
+          lBody.appendChild(tr);
+        });
+      }
+
+      if (window.SONAPSE_SYMBIOSIS_DATA) {
+        renderDashboard(window.SONAPSE_SYMBIOSIS_DATA);
+      } else {
+        fetch('/api/summary').then(r => r.json()).then(renderDashboard).catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

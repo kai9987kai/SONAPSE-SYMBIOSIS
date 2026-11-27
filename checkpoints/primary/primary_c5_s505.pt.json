@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "primary_c5_lasting_transfer_s505",
+  "module_id": "host_connectome_s505",
+  "seed": 505,
+  "weights_sha256": "e8509b8e31036e6f79b6a78932cce69a9f248ece03b01252b7fa00d407eb5ea0",
+  "file_sha256": "4035a2c6cb3ad258e6a1849692fe67d3b054fe13559be00a7ab679a33672b292",
+  "size_bytes": 108328,
+  "parent_checkpoint_id": "primary_host_base_s505",
+  "metadata": {
+    "condition": "C5_TEMP_TEACHER_TRANSFER",
+    "disconnected_synergy_acc": 0.5625
+  }
+}

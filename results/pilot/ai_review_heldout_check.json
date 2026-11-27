@@ -1,0 +1,14 @@
+[
+  {
+    "seed": 11,
+    "pre_sealed_test_acc": 0.3906,
+    "post_sealed_test_acc": 0.3906,
+    "delta": 0.0
+  },
+  {
+    "seed": 29,
+    "pre_sealed_test_acc": 0.5312,
+    "post_sealed_test_acc": 0.5625,
+    "delta": 0.0312
+  }
+]

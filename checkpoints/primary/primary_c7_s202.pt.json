@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "primary_c7_permanent_graft_s202",
+  "module_id": "host_connectome_s202",
+  "seed": 202,
+  "weights_sha256": "f32ca85787755affad3eaaafe8b428120a1410bd4b0bcaa80f84551fe1644ee4",
+  "file_sha256": "184b0509f4dfca333a3271da109a69bcc6a0ed5011b9c863eb24f55de13abb03",
+  "size_bytes": 133920,
+  "parent_checkpoint_id": "primary_host_base_s202",
+  "metadata": {
+    "condition": "C7_PERMANENT_GRAFT",
+    "added_params": 4659
+  }
+}

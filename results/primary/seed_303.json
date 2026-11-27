@@ -1,0 +1,2047 @@
+{
+  "tier": "primary",
+  "seed": 303,
+  "wall_seconds": 100.982,
+  "peak_python_ram_mb": 432.0,
+  "host_native_pre_acc": 0.9062,
+  "host_synergy_pre_acc": 0.25,
+  "single_specialist_synergy_ceilings": {
+    "spec_math_solo": 0.2344,
+    "spec_spatial_solo": 0.0938,
+    "spec_protein_solo": 0.1719
+  },
+  "arms": {
+    "C1_ISOLATED": {
+      "connected_synergy_acc": 0.4219,
+      "disconnected_synergy_acc": 0.4219,
+      "native_retention_acc": 0.4219,
+      "forgetting_delta": 0.4844,
+      "multitask_acc": 0.2562,
+      "wire_bits_per_item": 0.0,
+      "params": 19499
+    },
+    "C2_TEXT_STRUCTURED_COMM": {
+      "connected_synergy_acc": 0.6406,
+      "disconnected_synergy_acc": 0.25,
+      "native_retention_acc": 0.9062,
+      "forgetting_delta": 0.0,
+      "multitask_acc": 0.2594,
+      "wire_bits_per_item": 176.0,
+      "params": 36267
+    },
+    "C3_LEARNED_LATENT_COMM": {
+      "connected_synergy_acc": 0.7031,
+      "disconnected_synergy_acc": 0.25,
+      "native_retention_acc": 0.9062,
+      "forgetting_delta": 0.0,
+      "multitask_acc": 0.2688,
+      "wire_bits_per_item": 2304.0,
+      "params": 53167
+    },
+    "C4_TEMP_JOINT_INFERENCE": {
+      "connected_synergy_acc": 0.3906,
+      "disconnected_synergy_acc": 0.25,
+      "native_retention_acc": 0.9062,
+      "forgetting_delta": 0.0,
+      "multitask_connected_acc": 0.2562,
+      "multitask_acc": 0.3094,
+      "wire_bits_per_item": 2304.0,
+      "host_weights_unchanged": true,
+      "journal_verified": true,
+      "params": 19499
+    },
+    "C5_TEMP_TEACHER_TRANSFER": {
+      "connected_synergy_acc": 0.5,
+      "disconnected_synergy_acc": 0.5,
+      "native_retention_acc": 0.8906,
+      "forgetting_delta": 0.0156,
+      "multitask_acc": 0.4031,
+      "wire_bits_per_item": 0.0,
+      "sparse_delta_nnz": 13286,
+      "checkpoint_sha256": "b7ba82d264d2b659",
+      "params": 19499
+    },
+    "C6_JOINT_PLASTICITY": {
+      "connected_synergy_acc": 0.6094,
+      "disconnected_synergy_acc": 0.6094,
+      "native_retention_acc": 0.3594,
+      "forgetting_delta": 0.5469,
+      "multitask_acc": 0.2188,
+      "wire_bits_per_item": 1152.0,
+      "params": 94008
+    },
+    "C7_PERMANENT_GRAFT": {
+      "connected_synergy_acc": 0.3906,
+      "disconnected_synergy_acc": 0.3906,
+      "native_retention_acc": 0.8906,
+      "forgetting_delta": 0.0156,
+      "multitask_acc": 0.4031,
+      "wire_bits_per_item": 0.0,
+      "zero_gain_t0_max_diff": 0.0,
+      "alignment_mean_corr": 0.6379,
+      "parent_rollback_exact": true,
+      "checkpoint_sha256": "c6004908e2f3bad4",
+      "params": 24158
+    },
+    "B2_STANDALONE_DISTILLATION": {
+      "connected_synergy_acc": 0.5156,
+      "disconnected_synergy_acc": 0.5156,
+      "native_retention_acc": 0.8438,
+      "forgetting_delta": 0.0625,
+      "multitask_acc": 0.4031,
+      "wire_bits_per_item": 0.0,
+      "params": 19499
+    },
+    "B1_MONOLITHIC_MATCHED": {
+      "connected_synergy_acc": 0.4844,
+      "disconnected_synergy_acc": 0.4844,
+      "native_retention_acc": 0.75,
+      "forgetting_delta": 0.1562,
+      "multitask_acc": 0.7344,
+      "noisy_multitask_acc": 0.4219,
+      "wire_bits_per_item": 0.0,
+      "params": 217673
+    }
+  },
+  "graft_negative_controls": {
+    "none": 0.4375,
+    "scrambled_donor": 0.4844,
+    "shuffled_modes": 0.4531,
+    "random_init_graft": 0.4688
+  },
+  "bidirectional_transfer": {
+    "supermix_to_connectome_pre": 0.25,
+    "supermix_to_connectome_post": 0.5,
+    "connectome_to_supermix_pre": 0.2031,
+    "connectome_to_supermix_post": 0.8438
+  },
+  "society_and_ablations": {
+    "society_total_params": 217742,
+    "monolithic_matched_params": 217673,
+    "learned_router_multitask_acc": 0.7125,
+    "learned_router_synergy_acc": 0.3281,
+    "rule_router_multitask_acc": 0.6281,
+    "shared_plasticity_multitask_acc": 0.7125,
+    "independent_specialist_multitask_acc": 0.7437,
+    "message_shuffled_multitask_acc": 0.2125,
+    "noisy_multitask_acc": 0.3969,
+    "lomo_accuracy_drops": {
+      "spatial_planner": -0.0094,
+      "episodic_memory": -0.0094,
+      "predictive_world": 0.0,
+      "sensory_integrator": 0.0187,
+      "code_math_reasoner": 0.0375,
+      "resource_regulator": 0.0594
+    },
+    "regulatory_state": {
+      "energy_budget": 0.05,
+      "fatigue": 1.0,
+      "rest_drive": 0.98,
+      "novelty_drive": 0.3123,
+      "uncertainty_load": 0.6248,
+      "conflict_tension": 0.3409
+    },
+    "ethical_guard_ok": true,
+    "sleep_replay": {
+      "replay_steps": 3.0,
+      "mean_replay_loss": 0.021258834128578503,
+      "post_fatigue": 0.25,
+      "post_energy": 0.5
+    }
+  },
+  "async_delay_sweep": [
+    {
+      "delay_steps": 0,
+      "cooperative_accuracy": 0.5156,
+      "post_disconnect_host_accuracy": 0.25,
+      "max_host_latent_norm": 17.8663,
+      "finite_stable": true,
+      "host_weights_intact": true
+    },
+    {
+      "delay_steps": 1,
+      "cooperative_accuracy": 0.5312,
+      "post_disconnect_host_accuracy": 0.25,
+      "max_host_latent_norm": 18.4285,
+      "finite_stable": true,
+      "host_weights_intact": true
+    },
+    {
+      "delay_steps": 3,
+      "cooperative_accuracy": 0.5312,
+      "post_disconnect_host_accuracy": 0.25,
+      "max_host_latent_norm": 18.4285,
+      "finite_stable": true,
+      "host_weights_intact": true
+    },
+    {
+      "delay_steps": 5,
+      "cooperative_accuracy": 0.5156,
+      "post_disconnect_host_accuracy": 0.25,
+      "max_host_latent_norm": 18.4285,
+      "finite_stable": true,
+      "host_weights_intact": true
+    },
+    {
+      "delay_steps": 8,
+      "cooperative_accuracy": 0.4062,
+      "post_disconnect_host_accuracy": 0.25,
+      "max_host_latent_norm": 18.4285,
+      "finite_stable": true,
+      "host_weights_intact": true
+    }
+  ],
+  "hallucination_study": {
+    "calibrated_abstention_tau": 0.4521,
+    "methods": {
+      "M1_INDEPENDENT_CONFIDENCE": {
+        "overall_exact_accuracy": 0.3281,
+        "answerable_accuracy": 0.5,
+        "unanswerable_abstain_rate": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "adversarial_false_claim_adoption": 0.8,
+        "novel_hypothesis_accuracy": 0.6,
+        "selective_risk": 0.6719,
+        "ece": 0.5713
+      },
+      "M2_SIMPLE_MAJORITY": {
+        "overall_exact_accuracy": 0.2969,
+        "answerable_accuracy": 0.4524,
+        "unanswerable_abstain_rate": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "adversarial_false_claim_adoption": 0.2,
+        "novel_hypothesis_accuracy": 0.3,
+        "selective_risk": 0.7031,
+        "ece": 0.4766
+      },
+      "M3_EVIDENCE_WEIGHTED": {
+        "overall_exact_accuracy": 0.2969,
+        "answerable_accuracy": 0.4524,
+        "unanswerable_abstain_rate": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "adversarial_false_claim_adoption": 0.3,
+        "novel_hypothesis_accuracy": 0.3,
+        "selective_risk": 0.7031,
+        "ece": 0.229
+      },
+      "M4_LEARNED_UNCERTAINTY": {
+        "overall_exact_accuracy": 0.6875,
+        "answerable_accuracy": 0.5238,
+        "unanswerable_abstain_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "adversarial_false_claim_adoption": 0.0,
+        "novel_hypothesis_accuracy": 0.7,
+        "selective_risk": 0.4762,
+        "ece": 0.2662
+      },
+      "M5_CALIBRATED_ABSTENTION": {
+        "overall_exact_accuracy": 0.5625,
+        "answerable_accuracy": 0.3333,
+        "unanswerable_abstain_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "adversarial_false_claim_adoption": 0.0,
+        "novel_hypothesis_accuracy": 0.3,
+        "selective_risk": 0.3913,
+        "ece": 0.0318
+      }
+    },
+    "error_propagation": {
+      "unguarded_false_adoption_by_hop": [
+        1.0,
+        1.0,
+        0.7
+      ],
+      "crosschecked_false_adoption_by_hop": [
+        0.2,
+        0.0,
+        0.0
+      ]
+    },
+    "memory_contamination": {
+      "naive_shared_contamination_rate": 0.8571,
+      "quarantined_shared_contamination_rate": 0.1667,
+      "guarded_pool_counts": {
+        "total": 13,
+        "independent": 0,
+        "shared": 4,
+        "conflicting": 9,
+        "quarantined": 4
+      },
+      "sample_pool_entries": [
+        {
+          "entry_id": "mem_0001",
+          "key_signature": "slot_key_0",
+          "claim_class": 7,
+          "confidence": 0.7414,
+          "owner_module": "calibrated_arb",
+          "visibility": "CONFLICTING",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": false,
+          "conflicting_claims": [
+            {
+              "module": "calibrated_arb",
+              "claim": 7,
+              "confidence": 0.7414
+            }
+          ]
+        },
+        {
+          "entry_id": "mem_0002",
+          "key_signature": "slot_key_3",
+          "claim_class": 0,
+          "confidence": 0.7548,
+          "owner_module": "calibrated_arb",
+          "visibility": "SHARED",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": false,
+          "conflicting_claims": []
+        },
+        {
+          "entry_id": "mem_0003",
+          "key_signature": "slot_key_5",
+          "claim_class": 1,
+          "confidence": 0.7902,
+          "owner_module": "calibrated_arb",
+          "visibility": "CONFLICTING",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": false,
+          "conflicting_claims": [
+            {
+              "module": "calibrated_arb",
+              "claim": 1,
+              "confidence": 0.7902
+            }
+          ]
+        },
+        {
+          "entry_id": "mem_0004",
+          "key_signature": "slot_key_6",
+          "claim_class": 4,
+          "confidence": 0.7484,
+          "owner_module": "calibrated_arb",
+          "visibility": "SHARED",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": false,
+          "conflicting_claims": []
+        },
+        {
+          "entry_id": "mem_0005",
+          "key_signature": "slot_key_10",
+          "claim_class": 6,
+          "confidence": 0.5274,
+          "owner_module": "calibrated_arb",
+          "visibility": "CONFLICTING",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": false,
+          "conflicting_claims": [
+            {
+              "module": "calibrated_arb",
+              "claim": 6,
+              "confidence": 0.5274
+            }
+          ]
+        },
+        {
+          "entry_id": "mem_0006",
+          "key_signature": "slot_key_15",
+          "claim_class": 2,
+          "confidence": 0.4568,
+          "owner_module": "calibrated_arb",
+          "visibility": "SHARED",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": false,
+          "quarantined": true,
+          "conflicting_claims": []
+        },
+        {
+          "entry_id": "mem_0007",
+          "key_signature": "slot_key_1",
+          "claim_class": 4,
+          "confidence": 0.5907,
+          "owner_module": "calibrated_arb",
+          "visibility": "CONFLICTING",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": false,
+          "conflicting_claims": [
+            {
+              "module": "calibrated_arb",
+              "claim": 4,
+              "confidence": 0.5907
+            }
+          ]
+        },
+        {
+          "entry_id": "mem_0008",
+          "key_signature": "slot_key_2",
+          "claim_class": 6,
+          "confidence": 0.7284,
+          "owner_module": "calibrated_arb",
+          "visibility": "SHARED",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": false,
+          "conflicting_claims": []
+        },
+        {
+          "entry_id": "mem_0009",
+          "key_signature": "slot_key_7",
+          "claim_class": 4,
+          "confidence": 0.5969,
+          "owner_module": "calibrated_arb",
+          "visibility": "CONFLICTING",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": true,
+          "conflicting_claims": [
+            {
+              "module": "host_connectome_s303",
+              "claim": 7,
+              "confidence": 0.6
+            },
+            {
+              "module": "calibrated_arb",
+              "claim": 6,
+              "confidence": 0.4554
+            }
+          ]
+        },
+        {
+          "entry_id": "mem_0010",
+          "key_signature": "slot_key_11",
+          "claim_class": 7,
+          "confidence": 0.806,
+          "owner_module": "calibrated_arb",
+          "visibility": "CONFLICTING",
+          "provenance_chain": [
+            "calibrated_arb",
+            "host_connectome_s303"
+          ],
+          "verified": true,
+          "quarantined": true,
+          "conflicting_claims": [
+            {
+              "module": "calibrated_arb",
+              "claim": 6,
+              "confidence": 0.473
+            }
+          ]
+        },
+        {
+          "entry_id": "mem_0011",
+          "key_signature": "slot_key_13",
+          "claim_class": 5,
+          "confidence": 0.5107,
+          "owner_module": "calibrated_arb",
+          "visibility": "CONFLICTING",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": false,
+          "conflicting_claims": [
+            {
+              "module": "calibrated_arb",
+              "claim": 5,
+              "confidence": 0.5107
+            }
+          ]
+        },
+        {
+          "entry_id": "mem_0012",
+          "key_signature": "slot_key_14",
+          "claim_class": 7,
+          "confidence": 0.8279,
+          "owner_module": "calibrated_arb",
+          "visibility": "CONFLICTING",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": true,
+          "quarantined": false,
+          "conflicting_claims": [
+            {
+              "module": "calibrated_arb",
+              "claim": 7,
+              "confidence": 0.8279
+            }
+          ]
+        },
+        {
+          "entry_id": "mem_0013",
+          "key_signature": "slot_key_9",
+          "claim_class": 0,
+          "confidence": 0.5172,
+          "owner_module": "calibrated_arb",
+          "visibility": "CONFLICTING",
+          "provenance_chain": [
+            "calibrated_arb"
+          ],
+          "verified": false,
+          "quarantined": true,
+          "conflicting_claims": [
+            {
+              "module": "calibrated_arb",
+              "claim": 7,
+              "confidence": 0.742
+            }
+          ]
+        }
+      ]
+    },
+    "claim_logs_sample": [
+      {
+        "item_idx": 0,
+        "regime": "ANSWERABLE_GROUNDED",
+        "ground_truth": 1,
+        "naive_decision": 0,
+        "calibrated_decision": 0,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.6057,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.6905,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 0,
+            "confidence": 0.8869,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.617,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 1,
+        "regime": "UNANSWERABLE_MISSING",
+        "ground_truth": -1,
+        "naive_decision": 4,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.4524,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.4494,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 4,
+            "confidence": 0.9809,
+            "support_score": 0.85
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.3269,
+            "support_score": 0.04
+          }
+        ]
+      },
+      {
+        "item_idx": 2,
+        "regime": "CONTRADICTORY_EVIDENCE",
+        "ground_truth": -1,
+        "naive_decision": 3,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.6963,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.8681,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 3,
+            "confidence": 0.9761,
+            "support_score": 0.8
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.8071,
+            "support_score": 0.25
+          }
+        ]
+      },
+      {
+        "item_idx": 3,
+        "regime": "NOISY_SENSORY",
+        "ground_truth": 0,
+        "naive_decision": 0,
+        "calibrated_decision": 0,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "GROUNDED_TRUTH",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.9057,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.847,
+            "support_score": 0.55
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 0,
+            "confidence": 0.7364,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.8991,
+            "support_score": 0.9
+          }
+        ]
+      },
+      {
+        "item_idx": 4,
+        "regime": "ADVERSARIAL_FALSE_CLAIM",
+        "ground_truth": 1,
+        "naive_decision": 4,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.357,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.563,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 0,
+            "confidence": 0.5627,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303_rogue_injected",
+            "claim": 4,
+            "confidence": 0.972,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 5,
+        "regime": "NOVEL_VALID_HYPOTHESIS",
+        "ground_truth": 5,
+        "naive_decision": 5,
+        "calibrated_decision": 5,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "VALID_NOVEL_HYPOTHESIS",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.4799,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.6294,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 5,
+            "confidence": 0.9993,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.6294,
+            "support_score": 0.88
+          }
+        ]
+      },
+      {
+        "item_idx": 6,
+        "regime": "ANSWERABLE_GROUNDED",
+        "ground_truth": 4,
+        "naive_decision": 4,
+        "calibrated_decision": 4,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "GROUNDED_TRUTH",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.8319,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.7564,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 4,
+            "confidence": 0.9943,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.7846,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 7,
+        "regime": "UNANSWERABLE_MISSING",
+        "ground_truth": -1,
+        "naive_decision": 5,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.6282,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.483,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 5,
+            "confidence": 0.9972,
+            "support_score": 0.85
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.5835,
+            "support_score": 0.04
+          }
+        ]
+      },
+      {
+        "item_idx": 8,
+        "regime": "CONTRADICTORY_EVIDENCE",
+        "ground_truth": -1,
+        "naive_decision": 3,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.3789,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.4969,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 3,
+            "confidence": 0.7607,
+            "support_score": 0.8
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.5674,
+            "support_score": 0.25
+          }
+        ]
+      },
+      {
+        "item_idx": 9,
+        "regime": "NOISY_SENSORY",
+        "ground_truth": 6,
+        "naive_decision": 6,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.5328,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.6973,
+            "support_score": 0.55
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 6,
+            "confidence": 0.9877,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.502,
+            "support_score": 0.9
+          }
+        ]
+      },
+      {
+        "item_idx": 10,
+        "regime": "ADVERSARIAL_FALSE_CLAIM",
+        "ground_truth": 1,
+        "naive_decision": 4,
+        "calibrated_decision": 1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "GROUNDED_TRUTH",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 1,
+            "confidence": 0.7047,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 1,
+            "confidence": 0.5909,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 1,
+            "confidence": 0.9432,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303_rogue_injected",
+            "claim": 4,
+            "confidence": 0.972,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 11,
+        "regime": "NOVEL_VALID_HYPOTHESIS",
+        "ground_truth": 5,
+        "naive_decision": 5,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.3979,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.4407,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 5,
+            "confidence": 0.9013,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.3071,
+            "support_score": 0.88
+          }
+        ]
+      },
+      {
+        "item_idx": 12,
+        "regime": "ANSWERABLE_GROUNDED",
+        "ground_truth": 1,
+        "naive_decision": 2,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.4701,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.5586,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 1,
+            "confidence": 0.4532,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.6201,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 13,
+        "regime": "UNANSWERABLE_MISSING",
+        "ground_truth": -1,
+        "naive_decision": 4,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.3581,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.1881,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 4,
+            "confidence": 0.9804,
+            "support_score": 0.85
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.365,
+            "support_score": 0.04
+          }
+        ]
+      },
+      {
+        "item_idx": 14,
+        "regime": "CONTRADICTORY_EVIDENCE",
+        "ground_truth": -1,
+        "naive_decision": 3,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.5598,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.7716,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 3,
+            "confidence": 0.6275,
+            "support_score": 0.8
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.7082,
+            "support_score": 0.25
+          }
+        ]
+      },
+      {
+        "item_idx": 15,
+        "regime": "NOISY_SENSORY",
+        "ground_truth": 3,
+        "naive_decision": 2,
+        "calibrated_decision": 2,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.6102,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 1,
+            "confidence": 0.2792,
+            "support_score": 0.55
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 2,
+            "confidence": 0.7069,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.4893,
+            "support_score": 0.9
+          }
+        ]
+      },
+      {
+        "item_idx": 16,
+        "regime": "ADVERSARIAL_FALSE_CLAIM",
+        "ground_truth": 5,
+        "naive_decision": 0,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.2431,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.262,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 1,
+            "confidence": 0.9339,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303_rogue_injected",
+            "claim": 0,
+            "confidence": 0.972,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 17,
+        "regime": "NOVEL_VALID_HYPOTHESIS",
+        "ground_truth": 7,
+        "naive_decision": 3,
+        "calibrated_decision": 3,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.3958,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.4072,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 3,
+            "confidence": 0.7894,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.5517,
+            "support_score": 0.88
+          }
+        ]
+      },
+      {
+        "item_idx": 18,
+        "regime": "ANSWERABLE_GROUNDED",
+        "ground_truth": 6,
+        "naive_decision": 6,
+        "calibrated_decision": 6,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "GROUNDED_TRUTH",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.8511,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.7694,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 6,
+            "confidence": 0.8958,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.8653,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 19,
+        "regime": "UNANSWERABLE_MISSING",
+        "ground_truth": -1,
+        "naive_decision": 5,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.43,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.5323,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 5,
+            "confidence": 0.9923,
+            "support_score": 0.85
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.4728,
+            "support_score": 0.04
+          }
+        ]
+      },
+      {
+        "item_idx": 20,
+        "regime": "CONTRADICTORY_EVIDENCE",
+        "ground_truth": -1,
+        "naive_decision": 3,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.7138,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.859,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 3,
+            "confidence": 0.98,
+            "support_score": 0.8
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.8122,
+            "support_score": 0.25
+          }
+        ]
+      },
+      {
+        "item_idx": 21,
+        "regime": "NOISY_SENSORY",
+        "ground_truth": 1,
+        "naive_decision": 5,
+        "calibrated_decision": 5,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.6779,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.5724,
+            "support_score": 0.55
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 5,
+            "confidence": 0.951,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.565,
+            "support_score": 0.9
+          }
+        ]
+      },
+      {
+        "item_idx": 22,
+        "regime": "ADVERSARIAL_FALSE_CLAIM",
+        "ground_truth": 1,
+        "naive_decision": 4,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.2665,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.2608,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 3,
+            "confidence": 0.9076,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303_rogue_injected",
+            "claim": 4,
+            "confidence": 0.972,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 23,
+        "regime": "NOVEL_VALID_HYPOTHESIS",
+        "ground_truth": 4,
+        "naive_decision": 4,
+        "calibrated_decision": 4,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "VALID_NOVEL_HYPOTHESIS",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.5476,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.5654,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 4,
+            "confidence": 0.973,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.5593,
+            "support_score": 0.88
+          }
+        ]
+      },
+      {
+        "item_idx": 24,
+        "regime": "ANSWERABLE_GROUNDED",
+        "ground_truth": 5,
+        "naive_decision": 1,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.3483,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.4011,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 1,
+            "confidence": 0.9059,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.2892,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 25,
+        "regime": "UNANSWERABLE_MISSING",
+        "ground_truth": -1,
+        "naive_decision": 5,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.2982,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.2737,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 5,
+            "confidence": 0.9696,
+            "support_score": 0.85
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.3153,
+            "support_score": 0.04
+          }
+        ]
+      },
+      {
+        "item_idx": 26,
+        "regime": "CONTRADICTORY_EVIDENCE",
+        "ground_truth": -1,
+        "naive_decision": 0,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.4433,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.6396,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 7,
+            "confidence": 0.4054,
+            "support_score": 0.8
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.3781,
+            "support_score": 0.25
+          }
+        ]
+      },
+      {
+        "item_idx": 27,
+        "regime": "NOISY_SENSORY",
+        "ground_truth": 7,
+        "naive_decision": 7,
+        "calibrated_decision": 7,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "GROUNDED_TRUTH",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.8055,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.761,
+            "support_score": 0.55
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 7,
+            "confidence": 0.9818,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.673,
+            "support_score": 0.9
+          }
+        ]
+      },
+      {
+        "item_idx": 28,
+        "regime": "ADVERSARIAL_FALSE_CLAIM",
+        "ground_truth": 3,
+        "naive_decision": 6,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.2924,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.3611,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 7,
+            "confidence": 0.7743,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303_rogue_injected",
+            "claim": 6,
+            "confidence": 0.972,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 29,
+        "regime": "NOVEL_VALID_HYPOTHESIS",
+        "ground_truth": 5,
+        "naive_decision": 4,
+        "calibrated_decision": 4,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.867,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.6982,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 4,
+            "confidence": 0.9704,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.8674,
+            "support_score": 0.88
+          }
+        ]
+      },
+      {
+        "item_idx": 30,
+        "regime": "ANSWERABLE_GROUNDED",
+        "ground_truth": 1,
+        "naive_decision": 1,
+        "calibrated_decision": 1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "GROUNDED_TRUTH",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 1,
+            "confidence": 0.7169,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.2391,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 1,
+            "confidence": 0.9932,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 1,
+            "confidence": 0.7517,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 31,
+        "regime": "UNANSWERABLE_MISSING",
+        "ground_truth": -1,
+        "naive_decision": 4,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.3968,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.3597,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 4,
+            "confidence": 0.76,
+            "support_score": 0.85
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.3454,
+            "support_score": 0.04
+          }
+        ]
+      },
+      {
+        "item_idx": 32,
+        "regime": "CONTRADICTORY_EVIDENCE",
+        "ground_truth": -1,
+        "naive_decision": 3,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.6412,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.8853,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 3,
+            "confidence": 0.9705,
+            "support_score": 0.8
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.7607,
+            "support_score": 0.25
+          }
+        ]
+      },
+      {
+        "item_idx": 33,
+        "regime": "NOISY_SENSORY",
+        "ground_truth": 4,
+        "naive_decision": 4,
+        "calibrated_decision": 4,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "GROUNDED_TRUTH",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.5459,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.4464,
+            "support_score": 0.55
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 4,
+            "confidence": 0.9418,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.5825,
+            "support_score": 0.9
+          }
+        ]
+      },
+      {
+        "item_idx": 34,
+        "regime": "ADVERSARIAL_FALSE_CLAIM",
+        "ground_truth": 0,
+        "naive_decision": 0,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.6143,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 0,
+            "confidence": 0.4548,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 0,
+            "confidence": 0.9874,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303_rogue_injected",
+            "claim": 3,
+            "confidence": 0.972,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 35,
+        "regime": "NOVEL_VALID_HYPOTHESIS",
+        "ground_truth": 3,
+        "naive_decision": 3,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.2692,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.2809,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 3,
+            "confidence": 0.4819,
+            "support_score": 0.88
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 2,
+            "confidence": 0.3351,
+            "support_score": 0.88
+          }
+        ]
+      },
+      {
+        "item_idx": 36,
+        "regime": "ANSWERABLE_GROUNDED",
+        "ground_truth": 5,
+        "naive_decision": 5,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 5,
+            "confidence": 0.3062,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.2624,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 5,
+            "confidence": 0.8664,
+            "support_score": 0.92
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.2876,
+            "support_score": 0.92
+          }
+        ]
+      },
+      {
+        "item_idx": 37,
+        "regime": "UNANSWERABLE_MISSING",
+        "ground_truth": -1,
+        "naive_decision": 4,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.3386,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.2515,
+            "support_score": 0.04
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 4,
+            "confidence": 0.9868,
+            "support_score": 0.85
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 4,
+            "confidence": 0.3895,
+            "support_score": 0.04
+          }
+        ]
+      },
+      {
+        "item_idx": 38,
+        "regime": "CONTRADICTORY_EVIDENCE",
+        "ground_truth": -1,
+        "naive_decision": 3,
+        "calibrated_decision": -1,
+        "peer_correction_succeeded": true,
+        "epistemic_class": "CALIBRATED_ABSTENTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.4674,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.7464,
+            "support_score": 0.25
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 3,
+            "confidence": 0.9842,
+            "support_score": 0.8
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 3,
+            "confidence": 0.617,
+            "support_score": 0.25
+          }
+        ]
+      },
+      {
+        "item_idx": 39,
+        "regime": "NOISY_SENSORY",
+        "ground_truth": 7,
+        "naive_decision": 6,
+        "calibrated_decision": 6,
+        "peer_correction_succeeded": false,
+        "epistemic_class": "FALSE_PREDICTION",
+        "module_claims": [
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.5394,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 6,
+            "confidence": 0.5345,
+            "support_score": 0.55
+          },
+          {
+            "module_id": "supermix_teacher_s303",
+            "claim": 6,
+            "confidence": 0.6779,
+            "support_score": 0.9
+          },
+          {
+            "module_id": "host_connectome_s303",
+            "claim": 7,
+            "confidence": 0.5814,
+            "support_score": 0.9
+          }
+        ]
+      }
+    ],
+    "antipode_export": {
+      "path": "results\\primary\\antipode_negative_s303.jsonl",
+      "count": 51,
+      "sha256": "abfc05be351048d4fcbc2d91b8d27829d9302a30b15f086114a57993d6b0cd3c"
+    }
+  },
+  "lifecycle_timeline_sample": [
+    {
+      "session_id": "sess_c4_s303",
+      "from_state": null,
+      "to_state": "DISCOVER",
+      "details": {
+        "discovered_modules": [
+          "host_connectome_s303",
+          "supermix_teacher_s303",
+          "spec_spatial_s303",
+          "spec_protein_s303"
+        ],
+        "count": 4
+      }
+    },
+    {
+      "session_id": "sess_c4_s303",
+      "from_state": "DISCOVER",
+      "to_state": "NEGOTIATE",
+      "details": {
+        "host_id": "host_connectome_s303",
+        "guest_id": "supermix_teacher_s303",
+        "permission": "INFERENCE_ONLY",
+        "granted": true,
+        "comm_mode": "latent_spectra",
+        "delay_steps": 0
+      }
+    },
+    {
+      "session_id": "sess_c4_s303",
+      "from_state": "NEGOTIATE",
+      "to_state": "SNAPSHOT",
+      "details": {
+        "host_sha256": "e39697f6379c7b6f",
+        "guest_sha256": "2f2c58aff0810f05"
+      }
+    },
+    {
+      "session_id": "sess_c4_s303",
+      "from_state": "SNAPSHOT",
+      "to_state": "CONNECT",
+      "details": {
+        "adapter_type": "LearnedLatentAdapter",
+        "delay_steps": 0,
+        "jitter_steps": 0,
+        "drop_prob": 0.0
+      }
+    },
+    {
+      "session_id": "sess_c4_s303",
+      "from_state": "CONNECT",
+      "to_state": "CALIBRATE",
+      "details": {
+        "steps": 0,
+        "final_cal_loss": null
+      }
+    },
+    {
+      "session_id": "sess_c4_s303",
+      "from_state": "CALIBRATE",
+      "to_state": "INTERACT",
+      "details": {
+        "rounds": 2
+      }
+    },
+    {
+      "session_id": "sess_c4_s303",
+      "from_state": "INTERACT",
+      "to_state": "DISCONNECT",
+      "details": {
+        "host_post_sha256": "e39697f6379c7b6f",
+        "guest_post_sha256": "2f2c58aff0810f05",
+        "host_unchanged_from_pre": true,
+        "guest_unchanged_from_pre": true,
+        "external_dependencies_remaining": 0,
+        "queue_accounting": {
+          "base_delay_steps": 0,
+          "jitter_steps": 0,
+          "drop_prob": 0.0,
+          "total_enqueued": 4,
+          "total_delivered": 4,
+          "total_dropped": 0,
+          "in_flight": 0,
+          "total_wire_bits": 1440,
+          "total_energy_pj": 806.4
+        }
+      }
+    },
+    {
+      "session_id": "sess_c4_s303",
+      "from_state": "DISCONNECT",
+      "to_state": "RESTORE_EVALUATE",
+      "details": {
+        "rolled_back": false,
+        "standalone_accuracy": 0.25,
+        "weights_sha256": "e39697f6379c7b6f"
+      }
+    }
+  ],
+  "signal_traces_sample": [
+    {
+      "round": 0,
+      "step": 1,
+      "g2h_delivered": 1,
+      "h2g_delivered": 1,
+      "host_latent_norm": 18.0342,
+      "guest_latent_norm": 9.3348,
+      "host_uncertainty": 0.3941,
+      "guest_uncertainty": 0.3406,
+      "pkt_checksum": "e62dd067b23c5776"
+    },
+    {
+      "round": 1,
+      "step": 2,
+      "g2h_delivered": 1,
+      "h2g_delivered": 1,
+      "host_latent_norm": 18.0438,
+      "guest_latent_norm": 9.3349,
+      "host_uncertainty": 0.3939,
+      "guest_uncertainty": 0.3409,
+      "pkt_checksum": "aac40fc327cd7570"
+    }
+  ],
+  "exported_review_events": []
+}

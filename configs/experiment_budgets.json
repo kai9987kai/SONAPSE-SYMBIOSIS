@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "hardware_profile": {
+    "cpu": "Snapdragon X Plus (8-core) @ 3.30 GHz",
+    "arch": "Windows-11-10.0.28120-SP0 ARM64",
+    "ram_gb": 15.61,
+    "free_disk_gb_at_start": 19.20,
+    "accelerator": "CPU-primary (Qualcomm Adreno X1-45 present; CUDA unavailable; torch 2.11.0+cpu)"
+  },
+  "data_splits": {
+    "train_samples_per_domain": 160,
+    "val_samples_per_domain": 48,
+    "sealed_test_samples_per_domain": 64,
+    "sealed_test_policy": "Strictly unavailable for hyperparameter tuning, router selection, adapter calibration, or AI supervisor interventions."
+  },
+  "ai_supervision_budget": {
+    "mode": "direct_antigravity_event_batch",
+    "max_pilot_batches": 2,
+    "max_events_per_batch": 8,
+    "max_total_reviewed_events": 16,
+    "allow_paid_external_apis": false,
+    "require_executable_validation_on_val": true
+  },
+  "tiers": {
+    "smoke": {
+      "seeds": [7],
+      "specialist_epochs": 4,
+      "symbiosis_epochs": 4,
+      "batch_size": 32,
+      "latent_dim": 48,
+      "connectome_neurons": 64,
+      "max_wall_seconds": 30,
+      "max_ram_mb": 1024,
+      "max_storage_mb": 10
+    },
+    "pilot": {
+      "seeds": [11, 29],
+      "specialist_epochs": 14,
+      "symbiosis_epochs": 14,
+      "batch_size": 32,
+      "latent_dim": 64,
+      "connectome_neurons": 96,
+      "max_wall_seconds": 120,
+      "max_ram_mb": 2048,
+      "max_storage_mb": 25
+    },
+    "primary": {
+      "seeds": [101, 202, 303, 404, 505],
+      "specialist_epochs": 22,
+      "symbiosis_epochs": 22,
+      "batch_size": 32,
+      "latent_dim": 64,
+      "connectome_neurons": 96,
+      "max_wall_seconds": 360,
+      "max_ram_mb": 3072,
+      "max_storage_mb": 60
+    }
+  }
+}

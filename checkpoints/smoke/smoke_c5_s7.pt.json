@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "smoke_c5_lasting_transfer_s7",
+  "module_id": "host_connectome_s7",
+  "seed": 7,
+  "weights_sha256": "1b9c0e7ad4846d6b7ee3dcdd0f05cd11097c3d947290f4c7f81c8aab5d607b9b",
+  "file_sha256": "c80dbc08ca637d446ce12512c3872b8dffa4c105d2eb55f0694826800befe23c",
+  "size_bytes": 59596,
+  "parent_checkpoint_id": "smoke_host_base_s7",
+  "metadata": {
+    "condition": "C5_TEMP_TEACHER_TRANSFER",
+    "disconnected_synergy_acc": 0.375
+  }
+}

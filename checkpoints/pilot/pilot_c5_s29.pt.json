@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "pilot_c5_lasting_transfer_s29",
+  "module_id": "host_connectome_s29",
+  "seed": 29,
+  "weights_sha256": "68ff50c53e81d05d77984f04a7a0ed614efeb96ad86a2b49cdf10766a90b44c0",
+  "file_sha256": "5eafc940257b0c156adc3bc2dbf9ab8ea09b45432ed1112771610f8387b179d7",
+  "size_bytes": 108259,
+  "parent_checkpoint_id": "pilot_host_base_s29",
+  "metadata": {
+    "condition": "C5_TEMP_TEACHER_TRANSFER",
+    "disconnected_synergy_acc": 0.5938
+  }
+}
