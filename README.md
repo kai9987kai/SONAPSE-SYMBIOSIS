@@ -79,8 +79,8 @@ python scripts/run_resume.py --tier primary
 # 6. Regenerate publication plots & dashboard telemetry bundle
 python scripts/generate_report_and_plots.py
 
-# 7. Launch local interactive 6-panel observatory dashboard (http://127.0.0.1:8765)
-python scripts/serve_dashboard.py --port 8765
+# 7. Launch local interactive 6-panel observatory dashboard (http://127.0.0.1:18765)
+python scripts/serve_dashboard.py --port 18765
 ```
 
 ---

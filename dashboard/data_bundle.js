@@ -8,7 +8,7 @@ window.SONAPSE_SYMBIOSIS_DATA = {
     404,
     505
   ],
-  "total_campaign_wall_seconds": 3.006,
+  "total_campaign_wall_seconds": 1.366,
   "aggregated_arms": {
     "C1_ISOLATED": {
       "connected_synergy_acc": {

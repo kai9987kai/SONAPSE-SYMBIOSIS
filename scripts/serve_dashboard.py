@@ -40,10 +40,14 @@ class ObservatoryHandler(SimpleHTTPRequestHandler):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Serve SONAPSE-SYMBIOSIS dashboard locally.")
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=18765)
     args = parser.parse_args()
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), ObservatoryHandler)
-    print(f"SONAPSE-SYMBIOSIS Observatory serving at http://127.0.0.1:{args.port}")
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", args.port), ObservatoryHandler)
+    except OSError:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), ObservatoryHandler)
+    actual_port = server.server_address[1]
+    print(f"SONAPSE-SYMBIOSIS Observatory serving at http://127.0.0.1:{actual_port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

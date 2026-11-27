@@ -8,7 +8,7 @@
     505
   ],
   "n_replicates": 5,
-  "total_campaign_wall_seconds": 3.006,
+  "total_campaign_wall_seconds": 1.366,
   "mean_seed_wall_seconds": 131.343,
   "max_seed_ram_mb": 432.0,
   "aggregated_arms": {
